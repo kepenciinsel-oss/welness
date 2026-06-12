@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 24 24% 8%;
+    --card: 40 33% 97%;
+    --card-foreground: 24 24% 8%;
+    --popover: 40 33% 97%;
+    --popover-foreground: 24 24% 8%;
+    --primary: 24 24% 8%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 30 18% 89%;
+    --secondary-foreground: 24 24% 8%;
+    --muted: 30 18% 89%;
+    --muted-foreground: 24 24% 8%;
+    --accent: 6 25% 70%;
+    --accent-foreground: 24 24% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 18% 89%;
+    --input: 30 18% 89%;
+    --ring: 6 25% 70%;
+    --radius: 0.5rem;
+    --sidebar-background: 40 33% 97%;
+    --sidebar-foreground: 24 24% 8%;
+    --sidebar-primary: 24 24% 8%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 30 18% 89%;
+    --sidebar-accent-foreground: 24 24% 8%;
+    --sidebar-border: 30 18% 89%;
+    --sidebar-ring: 6 25% 70%;
+    --progress: 0;
+  }
+
+  * {
+    @apply border-taupe;
+  }
+
+  body {
+    @apply bg-ivory text-espresso font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-espresso text-ivory;
+  }
+}
+
+@layer components {
+  .label-style {
+    @apply font-body text-xs font-medium uppercase tracking-[3px];
+  }
+
+  .container-content {
+    @apply max-w-content mx-auto px-6 md:px-[60px];
+  }
+
+  .text-mask-reveal {
+    --progress: 0;
+    position: relative;
+    display: inline-block;
+  }
+
+  .text-mask-reveal .mask-transparent {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-color: white;
+  }
+
+  .text-mask-reveal .mask-colored {
+    position: absolute;
+    top: 0;
+    left: 0;
+    clip-path: inset(0 calc(100% - var(--progress) * 100%) 0 0);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .will-change-transform {
+    will-change: transform;
+  }
+}
+
+/* Smooth scrolling via Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor hidden on touch devices */
+@media (hover: none) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
